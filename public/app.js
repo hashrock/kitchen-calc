@@ -1,6 +1,9 @@
 import { recipes, formatGrams, parseGrams, amountOf, baseFromItem } from './recipes.js';
 
 const app = document.getElementById('app');
+const BOOK_URL = 'https://read.amazon.co.jp/?asin=B0BTY4DSH3';
+const bookLink = (label) => h('a', { href: BOOK_URL, class: 'book-link', target: '_blank', rel: 'noopener' }, label);
+
 const storeKey = (id) => `kitchen-calc:base:${id}`;
 
 function loadBase(r) {
@@ -41,6 +44,7 @@ function renderList() {
         ),
       ),
     ),
+    h('p', { class: 'book' }, bookLink('Kindle で本を開く')),
   );
 }
 
@@ -143,6 +147,7 @@ function renderRecipe(r) {
       h('h1', {}, r.title, r.page && h('span', { class: 'page' }, r.page)),
     ),
     r.lead && h('p', { class: 'lead' }, r.lead),
+    h('p', { class: 'book' }, bookLink(r.page ? `Kindle で本を開く（${r.page}）` : 'Kindle で本を開く')),
     h('p', { class: 'hint' }, 'どの分量を書きかえても、ほかの材料が計算し直されます。'),
     servings,
     groups.map((g) =>

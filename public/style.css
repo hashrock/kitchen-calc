@@ -274,3 +274,12 @@ h1 {
 }
 
 .wake input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+.book { margin: 8px 0 16px; font-size: 0.9rem; }
+
+.book-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
